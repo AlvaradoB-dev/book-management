@@ -10,7 +10,8 @@ Repository: https://github.com/AlvaradoB-dev/book-management
 |---|---|---|---|---|
 | Alvarado, Benjamin III | Project Lead / Repo Maintainer | Create repo, invite collaborators and the instructor, protect main, set up the Projects board, review and merge all PRs, keep the board updated. Owns the search/filter feature: search by title or author, filter by category | feature/search-filter | Next lab session |
 | Agase, Chyna | Database Engineer + DevOps | database/init.sql (categories and books tables, seed data), src/config/db.php, users table for the login bonus. Dockerfile, docker-compose.yml, .env.example, verify `docker compose up -d --build` runs with no manual setup on every member's machine | feature/db-schema, feature/docker-setup | Next lab session |
-| Abiad, Loriel | Backend Developer | Add book: form handling and prepared-statement insert. Edit book: update existing details. Delete book: remove with confirmation prompt. PHP logic under src/books/ | feature/add-book, feature/edit-book, feature/delete-book | Next lab session |
+| Abiad, Loriel | Backend Developer | Edit book: load a book by id, prefill the form, update with a prepared statement. Delete book: remove with confirmation prompt. PHP logic under src/books/ | feature/edit-book, feature/delete-book | Next lab session |
+| TBD (assigned in class) | Backend Developer | Add book: form handling and prepared-statement insert | feature/add-book | Next lab session |
 | Alcaria, Lady Gabrielle | Frontend / UI Developer | List books table showing all rows from the database, page layout, CSS in src/assets/, form validation, navigation between pages | feature/list-books, feature/ui-polish | Next lab session |
 | Adona, Hartley | QA / Documentation | Categories add and list pages (code contribution in src/categories/), test every feature and file bug issues, write the README setup steps, screenshots and member list | feature/categories, feature/readme-docs | Next lab session |
 
