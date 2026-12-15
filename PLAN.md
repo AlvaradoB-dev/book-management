@@ -1,36 +1,46 @@
-# PLAN.md — Team Planning and Task Distribution
+# Task Distribution Plan
 
-Book Management System laboratory activity. One shared repository, feature-branch workflow, checked at the next laboratory session.
+**Team Name:** Project Loriel
+**Repository:** https://github.com/AlvaradoB-dev/book-management-system
+**Project:** Book Management System (PHP 8, MySQL 8, Docker)
 
-Repository: https://github.com/AlvaradoB-dev/book-management
+> Hosting note: the repository lives under Alvarado's account (AlvaradoB-dev). Branch protection on `main` is already enabled (PR + 1 approval, enforced for admins).
 
-## Task Distribution Plan
+## Members and Tasks
 
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
 |---|---|---|---|---|
-| Alvarado, Benjamin III | Project Lead / Repo Maintainer | Create repo, invite collaborators and the instructor, protect main, set up the Projects board, review and merge all PRs, keep the board updated. Owns the search/filter feature: search by title or author, filter by category | feature/search-filter | Next lab session |
-| Agase, Chyna | Database Engineer + DevOps | database/init.sql (categories and books tables, seed data), src/config/db.php, users table for the login bonus. Dockerfile, docker-compose.yml, .env.example, verify `docker compose up -d --build` runs with no manual setup on every member's machine | feature/db-schema, feature/docker-setup | Next lab session |
-| Abiad, Loriel | Backend Developer | Edit book: load a book by id, prefill the form, update with a prepared statement. Delete book: remove with confirmation prompt. PHP logic under src/books/ | feature/edit-book, feature/delete-book | Next lab session |
-| TBD (assigned in class) | Backend Developer | Add book: form handling and prepared-statement insert | feature/add-book | Next lab session |
-| Alcaria, Lady Gabrielle | Frontend / UI Developer | List books table showing all rows from the database, page layout, CSS in src/assets/, form validation, navigation between pages | feature/list-books, feature/ui-polish | Next lab session |
-| Adona, Hartley | QA / Documentation | Categories add and list pages (code contribution in src/categories/), test every feature and file bug issues, write the README setup steps, screenshots and member list | feature/categories, feature/readme-docs | Next lab session |
+| Adona | Project Lead / Repo Maintainer, QA / Documentation | Repo setup and branch protection, Issues and Projects board, review and merge PRs. Categories (add / list). Test all features, file bug Issues, write README (setup steps, screenshots, member list, Merge Conflict Log) | `feature/categories`, `docs/readme` | ____ |
+| Agase | Database Engineer, DevOps / Docker Engineer | `database/init.sql` (tables and seed data), `config/db.php`. Dockerfile, `docker-compose.yml`, `.env.example`, one-command setup | `feature/database-schema`, `feature/docker-setup` | ____ |
+| Abiad | Backend Developer | Add book, List books, Search / filter (title, author, category) | `feature/add-book`, `feature/list-books`, `feature/search-filter` | ____ |
+| Alvarado | Backend Developer | Edit book, Delete book (with confirmation prompt) | `feature/edit-book`, `feature/delete-book` | ____ |
+| Alcaria | Frontend / UI Developer | Page layout and navigation, CSS styling, forms and tables design, form validation | `feature/ui-layout`, `feature/form-validation` | ____ |
 
-Every member owns at least one feature with code that gets merged. Minimums per member: 5 meaningful commits, 1 pull request opened, 1 review given to a teammate's PR.
+## Team Agreements
 
-## Required merge conflict exercise
+- **Branch naming:** `feature/<short-name>`, `fix/<short-name>`, `docs/<short-name>` (example: `feature/add-book`)
+- **Commit message format:** short verb-first message (example: `Add search by author on book list`)
+- **Review rule:** every Pull Request needs at least 1 approval from another member before merging
+- **No one pushes directly to `main`**
+- **PR description:** include `Closes #<issue-number>` and a screenshot if the change is visible
+- **Database queries:** PDO prepared statements only
+- **Secrets:** never commit `.env`; only commit `.env.example`
+- **Workflow per task:** pick an Issue, move it to In Progress, create a branch from updated `main`, commit small changes, push, open a PR, request review, merge after approval, move the card to Done
+- **Communication:** (group chat name / meeting schedule)
 
-Two members edit the same line (the page title) in src/index.php on separate branches. The first PR merges, the second PR conflicts, the second member resolves it locally, and both take screenshots for the README "Merge Conflict Log" section.
+## Who Reviews Whose PRs
 
-Planned pair: Alcaria and Abiad. File: src/index.php, page title line.
+| Author | Reviewer |
+|---|---|
+| Adona | Agase |
+| Agase | Abiad |
+| Abiad | Alvarado |
+| Alvarado | Alcaria |
+| Alcaria | Adona |
 
-## GitHub Issues
+## Merge Conflict Exercise
 
-One issue per task, created by the lead, with a clear title per the lab sheet. The issue body names the owner and the branch. Assignees are set on GitHub once every member's GitHub username is collected.
-
-## Team agreements
-
-- Branch naming: `feature/<short-name>`, `fix/<short-name>` (example: feature/add-book)
-- Commit messages: short, verb-first (example: "Add search by author on book list")
-- Review rule: every pull request needs at least 1 approval from another member before merging
-- No one pushes directly to main
-- Communication: group chat (name the channel in class), quick sync at the start of each lab session
+- **Planned file:** `src/index.php` (the page title / `<h1>`)
+- **Members involved:** Alcaria and Abiad
+- **Resolved by:** the second member whose PR shows the conflict
+- **Documentation:** screenshots in the README under "Merge Conflict Log"
