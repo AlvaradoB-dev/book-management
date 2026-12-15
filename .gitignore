@@ -1,0 +1,13 @@
+# Real credentials never get committed
+.env
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log
+
+# PHP dependencies
+vendor/
